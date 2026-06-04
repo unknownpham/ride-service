@@ -4,24 +4,22 @@ import org.apache.wss4j.common.ext.WSPasswordCallback;
 
 import javax.security.auth.callback.Callback;
 import javax.security.auth.callback.CallbackHandler;
-import java.util.Map;
 
 public class UsernameTokenPasswordCallback implements CallbackHandler {
 
-    private final Map<String, String> users = Map.of(
-            "tim", "secret",
-            "cxf", "cxf"
-    );
+    private final SoapUserService soapUserService;
+
+    public UsernameTokenPasswordCallback(SoapUserService soapUserService) {
+        this.soapUserService = soapUserService;
+    }
 
     @Override
     public void handle(Callback[] callbacks) {
         for (Callback callback : callbacks) {
             if (callback instanceof WSPasswordCallback passwordCallback) {
-                String username = passwordCallback.getIdentifier();
-                String expectedPassword = users.get(username);
-                if (expectedPassword != null) {
-                    passwordCallback.setPassword(expectedPassword);
-                }
+                var username = passwordCallback.getIdentifier();
+                var expectedPassword = soapUserService.findPasswordForUsername(username);
+                expectedPassword.ifPresent(passwordCallback::setPassword);
             }
         }
     }
