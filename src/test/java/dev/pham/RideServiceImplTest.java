@@ -3,6 +3,7 @@ package dev.pham;
 import dev.pham.dto.RideInfo;
 import dev.pham.dto.RideRequest;
 import dev.pham.dto.RideResponse;
+import dev.pham.ride.RideServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,4 @@
-package dev.pham;
+package dev.pham.ride;
 
 import dev.pham.dto.RideRequest;
 import dev.pham.dto.RideResponse;

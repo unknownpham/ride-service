@@ -1,7 +1,7 @@
 package dev.pham.config;
 
-import dev.pham.RideService;
-import dev.pham.RideServiceImpl;
+import dev.pham.ride.RideService;
+import dev.pham.ride.RideServiceImpl;
 import dev.pham.security.UsernameTokenPasswordCallback;
 import jakarta.xml.ws.Endpoint;
 import org.apache.cxf.Bus;
